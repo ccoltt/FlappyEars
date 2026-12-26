@@ -457,7 +457,7 @@ function bombs(t){
 
 // ---------- the worlds: goal is the points needed to move on ----------
 const WORLDS=[
- {name:'Golden Rooftops',goal:50,sun:[255,214,150],shade:.62,
+ {name:'Golden Rooftops',goal:25,sun:[255,214,150],shade:.62,
   sky:[[0,'#2b5688'],[.3,'#6593ad'],[.55,'#c3bda6'],[.72,'#f3c080'],[1,'#ee8f5a']],
   light(g,x,y){g.fillStyle=rad(g,x,y,150,[0,'rgba(255,226,165,.5)'],[.35,'rgba(255,208,140,.2)'],[1,'rgba(255,190,120,0)']);g.fillRect(LEFT,0,VW,VH);disc(g,x,y,26,'#fff3cf','#ffe6ad')},
   cloud:[[136,128,150],[226,205,196],[255,241,216]],
@@ -489,7 +489,7 @@ const WORLDS=[
   },
  },
 
- {name:'Misty Pines',goal:75,sun:[255,244,196],shade:.5,
+ {name:'Misty Pines',goal:30,sun:[255,244,196],shade:.5,
   sky:[[0,'#5d8f9c'],[.35,'#93b8b2'],[.7,'#d3dfc6'],[1,'#e9e6c4']],
   light(g,x,y){disc(g,x,y-40,24,'#fffdf0','#fbf6d8')},
   cloud:[[150,176,176],[204,220,212],[244,248,234]],
@@ -505,7 +505,7 @@ const WORLDS=[
   air:{n:22,c:'rgba(255,250,200,.7)',vx:-9,vy:7,r:1.1},
  },
 
- {name:'Swiss Alps',goal:100,sun:[255,244,206],shade:.5,tall:150,
+ {name:'Swiss Alps',goal:40,sun:[255,244,206],shade:.5,tall:150,
   sky:[[0,'#2f7fd0'],[.45,'#83bdea'],[.8,'#d6ecf6'],[1,'#eef6ee']],
   light(g,x,y){disc(g,x,y-190,22,'#fffef2','#fff4c4')},
   cloud:[[168,186,210],[230,238,246],[255,255,255]],
@@ -522,7 +522,7 @@ const WORLDS=[
     for(let i=0;i<70;i++){const x=2+rnd()*80,y=cap+rnd()*22;g.strokeStyle=rnd()<.6?'rgba(34,18,12,.55)':'rgba(222,178,132,.35)';g.lineWidth=.7+rnd()*1.3;g.beginPath();g.moveTo(x,y);g.lineTo(x+rnd()*3-1.5,y+6+rnd()*9);g.stroke()}
     for(const y of [cap,cap+22.5]){g.fillStyle=lin(g,2,0,82,0,[0,'#a8794c'],[.7,'#e8c08a'],[1,'#fbe0b0']);g.fillRect(2,y,80,4.5);g.strokeStyle='rgba(120,74,38,.5)';g.lineWidth=.7;g.beginPath();g.moveTo(2,y+2.2);g.lineTo(82,y+2.2);g.stroke()}g.restore()}},
 
- {name:'Frozen Peaks',goal:150,sun:[255,236,224],shade:.3,
+ {name:'Frozen Peaks',goal:50,sun:[255,236,224],shade:.3,
   sky:[[0,'#3a5f9e'],[.35,'#7ba4cf'],[.68,'#c9d6e6'],[.85,'#f3d8d2'],[1,'#f7dfd0']],
   light(g,x,y){disc(g,x,y-20,23,'#fffaf4','#ffeedd')},
   cloud:[[150,166,196],[214,224,238],[255,252,250]],
@@ -537,7 +537,7 @@ const WORLDS=[
   air:{n:46,c:'rgba(255,255,255,.9)',vx:-16,vy:42,r:1.5},
  },
 
- {name:'Red Canyon',goal:250,sun:[255,226,170],shade:.6,
+ {name:'Red Canyon',goal:60,sun:[255,226,170],shade:.6,
   sky:[[0,'#2476ae'],[.4,'#6cb1cb'],[.75,'#d9dcc0'],[1,'#f3cf9a']],
   light(g,x,y){disc(g,x,y-190,21,'#fffef4','#fff3c8')},
   cloud:[[176,178,190],[236,226,214],[255,252,242]],
@@ -552,7 +552,7 @@ const WORLDS=[
   air:{n:16,c:'rgba(255,226,176,.6)',vx:-38,vy:3,r:.9},
  },
 
- {name:'Beach',goal:300,sun:[255,246,206],shade:.5,
+ {name:'Beach',goal:70,sun:[255,246,206],shade:.5,
   sky:[[0,'#1f8fd6'],[.45,'#66c3ea'],[.8,'#c6ecee'],[1,'#fdf2cf']],
   light(g,x,y){disc(g,x,y-150,25,'#fffde8','#ffef9e')},
   cloud:[[166,200,216],[232,244,246],[255,255,255]],
@@ -568,7 +568,7 @@ const WORLDS=[
   column(g,ph){for(let y=-10;y<ph+10;y+=13){g.fillStyle=lin(g,0,y,0,y+13,[0,'rgba(255,226,170,.42)'],[.5,'rgba(120,84,48,.1)'],[1,'rgba(52,32,16,.65)']);g.beginPath();g.moveTo(12,y);g.quadraticCurveTo(42,y+7,72,y);g.lineTo(72,y+13);g.quadraticCurveTo(42,y+20,12,y+13);g.fill();for(let i=0;i<9;i++){g.strokeStyle=rnd()<.5?'rgba(60,38,20,.4)':'rgba(255,232,186,.35)';g.lineWidth=.7;const x=14+rnd()*56;g.beginPath();g.moveTo(x,y+3);g.lineTo(x+rnd()*2-1,y+12);g.stroke()}}},
   emit(g,ph,cap){const y=cap?cap-3:30;[['#ff6a8a',22],['#ffd84a',34],['#fff',46],['#ff8a4a',58]].forEach(([c,x])=>{g.fillStyle=c;for(let k=0;k<5;k++)ball(g,x+cos(k*1.257)*3.4,y+sin(k*1.257)*3.4,2.7);g.fillStyle='#ffb02a';ball(g,x,y,1.9)})}},
 
- {name:'Jungle',goal:350,sun:[240,246,170],shade:.65,
+ {name:'Jungle',goal:80,sun:[240,246,170],shade:.65,
   sky:[[0,'#1f5a50'],[.4,'#4f9670'],[.75,'#b4d08a'],[1,'#e6e6a6']],
   light(g,x,y){disc(g,x,y-60,25,'#fffde0','#f8f0b4')},
   cloud:[[110,160,130],[176,208,160],[226,240,200]],
@@ -581,7 +581,7 @@ const WORLDS=[
   emit(g,ph,cap){seed=91;for(let y=cap?cap-14:44;cap?y>0:y<ph;y+=(cap?-1:1)*(64+rnd()*50)){const s=rnd()<.5?-1:1;for(let k=0;k<3;k++)broad(g,42+s*(12+k*4),y+k*7,17,s*(1+k*.45),[64,146,66])}},
   air:{n:20,c:'rgba(240,255,150,.85)',vx:-7,vy:-5,r:1.4}},
 
- {name:'Japan',goal:400,sun:[255,222,206],shade:.5,
+ {name:'Japan',goal:90,sun:[255,222,206],shade:.5,
   sky:[[0,'#6f7fb4'],[.35,'#c79dbb'],[.65,'#f6c3bd'],[1,'#fde3cb']],
   light(g,x,y){disc(g,x,y-70,38,'#e8493f','#d8362f')},
   cloud:[[190,150,176],[244,212,216],[255,246,242]],
@@ -594,7 +594,7 @@ const WORLDS=[
   emit(g,ph,cap){const y=cap||2;g.fillStyle='#e0b25a';g.fillRect(6,y+(cap?3:21),72,2);g.fillStyle='rgba(0,0,0,.3)';for(let x=10;x<78;x+=9)g.fillRect(x,y+(cap?7:4),1.4,14)},
   air:{n:26,c:'rgba(255,190,210,.9)',vx:-26,vy:30,r:2,petal:1}},
 
- {name:'Neon Midnight',goal:450,sun:[150,190,255],shade:.75,
+ {name:'Neon Midnight',goal:100,sun:[150,190,255],shade:.75,
   sky:[[0,'#070b20'],[.4,'#141b40'],[.75,'#3a2a5c'],[1,'#7a3d6b']],
   light(g,x,y){stars(g,150);y-=110;disc(g,x,y,28,'#f6f4ea','#d9dbe2');g.fillStyle='rgba(120,128,150,.3)';for(const [a,b,r] of [[-9,-6,6],[7,3,7.5],[-4,12,4.5],[12,-12,3.5],[-15,6,3]])ball(g,x+a,y+b,r)},
   cloud:[[24,24,52],[52,46,84],[98,86,130]],
@@ -613,7 +613,7 @@ const WORLDS=[
   air:{n:46,c:'rgba(170,200,255,.34)',vx:-60,vy:520,rain:1},
  },
 
- {name:'Sweets',goal:500,sun:[255,244,238],shade:.35,
+ {name:'Sweets',goal:110,sun:[255,244,238],shade:.35,
   sky:[[0,'#8f8ee0'],[.4,'#e2a4dc'],[.75,'#ffcfe0'],[1,'#fff0d8']],
   light(g,x,y){disc(g,x,y-40,25,'#fffbe8','#ffeeb4')},
   cloud:[[206,130,186],[255,186,218],[255,232,244]],
@@ -626,7 +626,7 @@ const WORLDS=[
   column(g,ph){for(let y=-60;y<ph+20;y+=44){for(const [o,h,c] of [[0,20,'#e2283e'],[27,4,'#2fae6a']]){g.fillStyle=c;g.beginPath();g.moveTo(12,y+o+34);g.quadraticCurveTo(46,y+o+26,72,y+o);g.lineTo(72,y+o+h);g.quadraticCurveTo(46,y+o+h+26,12,y+o+h+34);g.fill()}}},
   emit(g,ph,cap){seed=33;for(let i=0;i<22;i++){const x=8+rnd()*68,y=(cap||2)+4+rnd()*18,a=rnd()*3;g.strokeStyle=['#fff','#ffe04a','#4ac8e0','#7a4ae0','#fff'][i%5];g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+cos(a)*4,y+sin(a)*4);g.stroke()}}},
 
- {name:'New York City',goal:550,sun:[255,206,150],shade:.75,tall:150,rise:150,
+ {name:'New York City',goal:120,sun:[255,206,150],shade:.75,tall:150,rise:150,
   sky:[[0,'#0b1230'],[.45,'#1e2a58'],[.72,'#5e4c7c'],[.92,'#e0936a'],[1,'#f0b080']],
   light(g,x,y){stars(g,70);y-=170;disc(g,x+20,y,17,'#fdf6e2','#efe2c0');puff(g,x+20,y,70,[255,240,210],.16)},
   cloud:[[28,32,66],[62,58,98],[120,96,124]],
@@ -659,7 +659,7 @@ const WORLDS=[
     for(let i=0;i<9;i++){const x=7.5+i*8.6;poly(g,'rgba(255,226,160,.55)',[x-3,cap+18],[x,cap+10],[x+3,cap+18]);poly(g,'rgba(60,34,22,.5)',[x-3,cap+18],[x,cap+10],[x,cap+18])}},
   emit(g,ph,cap){const y=cap?cap-3:31;for(const x of [24,42,60])puff(g,x,y,15,[255,196,110],.5);g.fillStyle='#ffe9b8';for(const x of [24,42,60])ball(g,x,y,1.5)}},
 
- {name:'War Zone',goal:600,sun:[255,196,140],shade:.7,tall:170,
+ {name:'War Zone',goal:130,sun:[255,196,140],shade:.7,tall:170,
   sky:[[0,'#343845'],[.4,'#665f5e'],[.75,'#a87c5a'],[1,'#d07a42']],
   light(g,x,y){disc(g,x,y-20,24,'#f4c48c','#dc9a64')},
   cloud:[[44,42,48],[82,76,76],[134,118,108]],
@@ -1155,13 +1155,14 @@ const ear=()=>({a:.8,b:.8,va:0,vb:0}),ears=[ear(),ear()];   // two springy joint
 window.flappy=g;g.gate=nextGate;g.speed=()=>speed();
 // World 1 runs 100% to 110%, and each world starts 10% faster than the last, up to 220% on the Moon.
 const BASE=138,pace=()=>g.free?g.rate/100:1+level(g.world)*.1+min(5,floor(g.score/5))*.02,speed=()=>BASE*pace();
-// Where the next gap goes. Sizes vary a lot, but the smallest is still nearly four cats tall (the hit box is 34 high),
+// Where the next gap goes. Sizes vary a lot, but the smallest is still nearly four cats tall (the hit box is 31 high),
 // and a gap is never further up or down than the cat can climb in the time it has.
 function nextGate(last){
   const hard=min(g.score,40)/40,L=min(9,g.free?(pace()-1)*10:level(g.world)),wild=min(1,.2+L*.07+hard*.2);        // wild: 0.2 at the very start, 1 in the late worlds
-  const small=152-min(5,L)*3-hard*6,big=212+wild*56,gap=small+random()**(1.3+L*.05)*(big-small);
-  const far=212*(1+(pace()-1)*.35+max(0,pace()-1.6)*.25)*(1+random()*.32*wild);
-  const reach=min(150+wild*110,(far-125)/speed()*398*.6),edge=20*wild,lo=70-edge+gap/2,hi=FLOOR-62+edge-gap/2;
+  const soft=max(0,1-g.score/8),small=184-min(7,L)*4-hard*6+soft*16,big=max(small+30,220+wild*54),gap=      // soft: the first few pillars of every run are the easiest
+    small+random()**(1.3+L*.05)*(big-small);
+  const far=222*(1+(pace()-1)*.35+max(0,pace()-1.6)*.25)*(1+random()*.32*wild);
+  const reach=min(130+wild*95,(far-125)/speed()*398*.52)*(1-soft*.25),edge=20*wild,lo=70-edge+gap/2,hi=FLOOR-62+edge-gap/2;
   let way=random()<.5?-1:1;if(last+way*reach*.6<lo||last+way*reach*.6>hi)way=-way;              // no room that way: go the other
   return {gap,far,y:max(lo,min(hi,last+way*reach*random()**(1.1-wild*.6)))};
 }
@@ -1502,7 +1503,7 @@ function step(dt){
       if(!p.done&&x+42<CATX){p.done=true;g.score++;g.total++;g.pop=1;const five=g.score%5===0&&(g.free||g.score<WORLDS[g.world].goal);five?sfx.rush(g.score/5):sfx.point();if(!g.free&&g.score%5===0&&g.score<=25)g.fast=1.1;if(five&&g.score%10===0)setTimeout(sfx.hello,420);
         if(!g.free&&g.score>=WORLDS[g.world].goal){g.state='clear';g.clr=0;g.bonus=10+g.world*5;coins+=g.bonus;g.ching=1;save('ears-coins',coins);sfx.clear();return}}
       if(x>CATX+60||x<-90)continue;
-      for(const [cx,cy,r] of [[CATX+6,g.y-1,15],[CATX-15,g.y+8,10]])   // head and body only: ears never hit
+      for(const [cx,cy,r] of [[CATX+6,g.y-1,13.5],[CATX-15,g.y+8,8.5]])   // head and body only: ears never hit
         if(hitBox(cx,cy,r,x+2,t-27,80,27)||hitBox(cx,cy,r,x+14,-2000,56,t+1980)||hitBox(cx,cy,r,x+2,b,80,27)||hitBox(cx,cy,r,x+14,b,56,H)){die();return}
     }
   }
